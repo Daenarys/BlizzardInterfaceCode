@@ -1,5 +1,8 @@
 UIPanelWindows["ChannelFrame"] = { area = "left", pushable = 1, whileDead = 1 };
 
+CVarCallbackRegistry:SetCVarCachable("remoteTextToSpeech");
+CVarCallbackRegistry:SetCVarCachable("speechToText");
+
 ChannelFrameMixin = CreateFromMixins();
 
 do
@@ -568,7 +571,8 @@ function ChannelFrameMixin:OnVoiceChatLogout()
 end
 
 function ChannelFrameMixin:OnActiveVoiceProviderChanged(voiceProviderID)
-	if not C_VoiceChat.IsSpeakForMeActive() and not GetCVarBool("speechToText") then
+	local speakForMeEnabled = C_VoiceChat.IsSpeakForMeAllowed() and CVarCallbackRegistry:GetCVarValueBool("remoteTextToSpeech");
+	if not speakForMeEnabled and not CVarCallbackRegistry:GetCVarValueBool("speechToText") then
 		return;
 	end
 

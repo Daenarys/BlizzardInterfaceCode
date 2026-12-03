@@ -185,6 +185,8 @@ function FloatingChatFrameMixin:FocusGamepad()
 	self:SetFading(false);	-- Always display the text while the chat frame has focus.
 	FCF_FadeInChatFrame(self);
 
+	SmartNavigation:SelectButton(self.editBox);
+
 	if self.isDocked then
 		if FCFDock_GetSelectedWindow(self.dock) ~= self then
 			FCF_SelectDockFrame(self);
@@ -1902,7 +1904,7 @@ function FCF_ResetChatWindows()
 
 	FCF_ResetChatWindow(ChatFrame2, COMBAT_LOG);
 
-	local showingVoiceTab = (GetCVarBool("speechToText") and C_VoiceChat.IsTranscribing()) or C_VoiceChat.IsSpeakForMeActive();
+	local showingVoiceTab = C_VoiceChat.ShouldShowVoiceTranscriptionFrame();
 	if(showingVoiceTab) then
 		FCF_ResetChatWindow(ChatFrame3, VOICE);
 	end

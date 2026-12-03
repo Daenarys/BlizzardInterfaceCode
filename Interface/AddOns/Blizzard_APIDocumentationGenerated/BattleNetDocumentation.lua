@@ -415,22 +415,6 @@ local BattleNet =
 			},
 		},
 		{
-			Name = "SetCustomMessage",
-			Type = "Function",
-			HasRestrictions = true,
-			SecretArguments = "AllowedWhenUntainted",
-
-			Arguments =
-			{
-				{ Name = "text", Type = "cstring", Nilable = false },
-			},
-
-			Returns =
-			{
-				{ Name = "success", Type = "bool", Nilable = false },
-			},
-		},
-		{
 			Name = "SetCustomTitleFriendName",
 			Type = "Function",
 			SecretArguments = "AllowedWhenUntainted",

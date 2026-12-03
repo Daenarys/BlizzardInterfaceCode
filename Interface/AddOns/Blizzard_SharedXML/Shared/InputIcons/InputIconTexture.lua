@@ -602,6 +602,15 @@ function InputIconTextureSetUtility.GetNormalActiveInputIconButtonTexture(button
 	return InputIconTextureSetUtility.GetActiveInputIconButtonTextures(buttonKey, variant)[InputIconTextureState.Normal];
 end
 
+function InputIconTextureSetUtility.GetNormalActiveInputIconButtonTextures(buttonKeys, variant)
+	local results = table.create(#buttonKeys);
+	for _, buttonKey in ipairs(buttonKeys) do
+		local textures = InputIconTextureSetUtility.GetActiveInputIconButtonTextures(buttonKey, variant);
+		table.insert(results, textures[InputIconTextureState.Normal]);
+	end
+	return results;
+end
+
 function InputIconTextureSetUtility.GetInputIconNameFromBindingKey(bindingKey)
 	local INPUT_ICON_NAME_OVERRIDES =
 	{

@@ -491,6 +491,8 @@ local TooltipInfo =
 				{ Name = "itemID", Type = "number", Nilable = false },
 				{ Name = "itemLevel", Type = "number", Nilable = false },
 				{ Name = "itemSuffix", Type = "number", Nilable = false },
+				{ Name = "craftedSecondaryStat1", Type = "number", Nilable = false },
+				{ Name = "craftedSecondaryStat2", Type = "number", Nilable = false },
 				{ Name = "requiredLevel", Type = "number", Nilable = true },
 			},
 

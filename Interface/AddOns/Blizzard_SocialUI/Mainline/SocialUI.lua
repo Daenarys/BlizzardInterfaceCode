@@ -682,13 +682,12 @@ function SocialUIFrameMixin:InitializeSideWindows()
 	-- These side windows live in XML because they exist independently of any tabs
 	self.sideWindowFrames =
 	{
-		[SocialUISideWindowType.BattleNetBroadcastFrame] = self.BattleNetBroadcastFrame,
 		[SocialUISideWindowType.BattleNetUnavailableNoticeFrame] = self.BattleNetUnavailableNoticeFrame,
 		[SocialUISideWindowType.IgnoreListFrame] = self.IgnoreListFrame,
 	};
 
 	-- Remembers which tab a side window comes from, so we can close the side window if that tab goes away
-	-- Some side windows aren't linked to a specific tab and will not appear here (Ex. IgnoreListFrame, BattleNetBroadcastFrame, etc.)
+	-- Some side windows aren't linked to a specific tab and will not appear here (Ex. IgnoreListFrame, etc.)
 	self.sideWindowToLinkedTabType = {};
 
 	-- Create and register side windows defined by supported tabs
@@ -767,7 +766,7 @@ end
 function SocialUIFrameMixin:IsSideWindowAllowedByLinkedTab(sideWindowType)
 	local linkedTabType = self.sideWindowToLinkedTabType[sideWindowType];
 	local sideWindowLinkedToATab = linkedTabType ~= nil;
-	-- Some side windows aren't linked to a specific tab so they will always be allowed (Ex. IgnoreListFrame, BattleNetBroadcastFrame, etc.)
+	-- Some side windows aren't linked to a specific tab so they will always be allowed (Ex. IgnoreListFrame, etc.)
 	if not sideWindowLinkedToATab then
 		return true;
 	end

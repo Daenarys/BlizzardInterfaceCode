@@ -665,8 +665,7 @@ function ProfessionsCraftingPageMixin:ValidateCraftRequirements(currentRecipeInf
 		return FailValidationReason.DependentReagentMissing;
 	end
 
-	local isRuneforging = C_TradeSkillUI.IsRuneforging();
-	if not isRuneforging and not hasNoReagentCost and countMax <= 0 then
+	if not hasNoReagentCost and countMax <= 0 then
 		return FailValidationReason.InsufficientReagents;
 	end
 	
@@ -722,7 +721,6 @@ function ProfessionsCraftingPageMixin:ValidateControls(skipConstrainCount)
 		local hasNoReagentCost = C_TradeSkillUI.HasNoReagentCost(currentRecipeInfo.recipeID);
 
 		local canCreateMultiple = currentRecipeInfo.canCreateMultiple and 
-			not isRuneforging and
 			not hasNoReagentCost and
 			not transaction:HasRecraftAllocation() and
 			(not isEnchant or DoesEnchantTargetSupportStacks(transaction));

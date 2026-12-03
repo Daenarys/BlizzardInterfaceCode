@@ -32,6 +32,7 @@ function ProfessionsCustomerOrderFormMixin:InitPaymentContainer()
 	self.PaymentContainer.TipMoneyInputFrame.CopperBox:Hide();
 
 	self.PaymentContainer.ListOrderButton:SetScript("OnClick", function()
+		PlaySound(SOUNDKIT.UI_PROFESSION_CUSTOMER_ORDER_PLACE);
 		local recraftAllocation = self.transaction:GetRecraftAllocation();
 		local warning = nil;
 		local hasRemovalWarning = nil;
@@ -452,6 +453,9 @@ function ProfessionsCustomerOrderFormMixin:OnEvent(event, ...)
 		local result = ...;
 		local success = (result == Enum.CraftingOrderResult.Ok);
 		if success then
+			if event == "CRAFTINGORDERS_ORDER_CANCEL_RESPONSE" then
+				PlaySound(SOUNDKIT.UI_PROFESSION_CUSTOMER_ORDER_CANCEL);
+			end
 			self:Hide();
 			CallMethodOnNearestAncestor(self, "SelectMode", ProfessionsCustomerOrdersMode.Orders);
 		else
@@ -1119,6 +1123,7 @@ function ProfessionsCustomerOrderFormMixin:InitSchematic()
 			end
 		end);
 	else
+		self.OutputIcon.hasItem = false;
 		self.loader = CreateProfessionsRecipeLoader(recipeSchematic, function()
 			local reagents = nil;
 			local outputItemInfo = C_TradeSkillUI.GetRecipeOutputItemData(recipeID, reagents);
@@ -1148,10 +1153,12 @@ function ProfessionsCustomerOrderFormMixin:InitSchematic()
 			local minimumQuality = self.minQualityIDs and self.minQualityIDs[self.order.minQuality];
 			self.OutputIcon:SetScript("OnUpdate", function()
 				GameTooltip:SetRecipeResultItem(recipeSchematic.recipeID, optionalReagents, nilRecraftAllocation, nilRecipeLevel, minimumQuality);
+				InputUtil.CursorUpdate(self.OutputIcon);
 			end);
 		end);
 		self.OutputIcon:SetScript("OnLeave", function()
 			GameTooltip_Hide();
+			ResetCursor();
 			self.OutputIcon:SetScript("OnUpdate", nil);
 		end);
 		self.OutputIcon:SetScript("OnClick", function()

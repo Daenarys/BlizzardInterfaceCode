@@ -31,6 +31,22 @@ local CatalogShopConstants =
 			},
 		},
 		{
+			Name = "ProductHiddenReason",
+			Type = "Enumeration",
+			NumValues = 6,
+			MinValue = 0,
+			MaxValue = 5,
+			Fields =
+			{
+				{ Name = "NotHidden", Type = "ProductHiddenReason", EnumValue = 0 },
+				{ Name = "HidePartiallyOwned", Type = "ProductHiddenReason", EnumValue = 1 },
+				{ Name = "HideFullyOwned", Type = "ProductHiddenReason", EnumValue = 2 },
+				{ Name = "HideAlways", Type = "ProductHiddenReason", EnumValue = 3 },
+				{ Name = "RequiresRelatedProduct", Type = "ProductHiddenReason", EnumValue = 4 },
+				{ Name = "TrackingProduct", Type = "ProductHiddenReason", EnumValue = 5 },
+			},
+		},
+		{
 			Name = "ProductPriceFilterReason",
 			Type = "Enumeration",
 			NumValues = 4,

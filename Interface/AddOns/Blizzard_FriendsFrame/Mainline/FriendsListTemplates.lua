@@ -964,16 +964,6 @@ local function TryAddFriendTagsToTooltip(tooltip, accountInfo)
 	GameTooltip_AddHighlightLine(tooltip, tagsFormat:format(concatenatedTags));
 end
 
-local function TryAddBroadcastToTooltip(tooltip, accountInfo)
-	local broadcastText = FriendsListUtil.BuildTooltipBroadcastText(accountInfo);
-	if not broadcastText then
-		return;
-	end
-
-	SocialUIUtil.AddSeparatorToTooltip(tooltip);
-	GameTooltip_AddColoredLine(tooltip, broadcastText, BATTLENET_FONT_COLOR);
-end
-
 local function TryAddLastOnlineToTooltip(tooltip, accountInfo)
 	if not accountInfo or accountInfo.gameAccountInfo.isOnline then
 		return;
@@ -1124,7 +1114,6 @@ function FriendsListSocialCardMixin:BuildTooltip(tooltip)
 	TryAddNoteToTooltip(tooltip, accountInfo);
 	TryAddFriendTagsToTooltip(tooltip, accountInfo);
 
-	TryAddBroadcastToTooltip(tooltip, accountInfo);
 	TryAddLastOnlineToTooltip(tooltip, accountInfo);
 	TryAddGameAccountsToTooltip(tooltip, self.elementData.friendIndex, accountInfo);
 end

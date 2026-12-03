@@ -3397,9 +3397,8 @@ local function Gamepad_DestroyFocusedButtonItem(button)
 	C_Item.ConfirmDeleteItem(itemGUID);
 end
 
-local function Gamepad_IsShareItemInChatContextActionValid()
-	local currentButton = SmartNavigation:GetCurrentButton();
-	local item = currentButton and Item:CreateFromBagAndSlot(currentButton:GetBagID(), currentButton:GetID());
+local function Gamepad_IsShareItemInChatContextActionValid(button)
+	local item = button and Item:CreateFromBagAndSlot(button:GetBagID(), button:GetID());
 	return item and item:GetItemLink();
 end
 
@@ -3408,6 +3407,26 @@ local function Gamepad_ShareItemInChat(button)
 	local itemLink = item and item:GetItemLink();
 	if itemLink and not ChatFrameUtil.InsertLink(itemLink) then
 		ChatFrameUtil.OpenChat(itemLink);
+	end
+end
+
+local function Gamepad_DressUpItemValid(button)
+	if not button or not button.hasItem then
+		return false;
+	end
+
+	local itemLocation = ItemLocation:CreateFromBagAndSlot(button:GetBagID(), button:GetID());
+	return DressUpItemLocationValid(itemLocation);
+end
+
+local function Gamepad_DressUpItem(button)
+	if not button or not button.hasItem then
+		return false;
+	end
+
+	local itemLocation = ItemLocation:CreateFromBagAndSlot(button:GetBagID(), button:GetID());
+	if itemLocation then
+		DressUpItemLocation(itemLocation);
 	end
 end
 
@@ -3573,29 +3592,13 @@ function ContainerFrameCombinedBagsMixin:SetupGamepad()
 	local enterSearchBox = GamepadSharedUtility.CreatePromptedBinding(GAMEPAD_MENU_LEFT, function() BagItemSearchBox:SetFocus(); end, nil);
 	enterSearchBox:SetCustomPromptFrame(self.SearchBoxIcon);
 
-	local function maintainButtonHighlight(promptedBinding, menu)
-		local button = menu:GetOwnerRegion();
-		button:SetHighlightLocked(true);
-	end
-	local function clearButtonHighlight(promptedBinding, menu)
-		local button = menu:GetOwnerRegion();
-		button:SetHighlightLocked(false);
+	local function OpenContextMenu()
+		SmartNavigation:Signal("OpenContextMenu");
 	end
 
-	local itemMoreActions = GamepadSharedUtility.CreateMoreActionsPromptedBinding(GAMEPAD_FACE_TOP);
-	itemMoreActions:SetMenuOpenedCallback(maintainButtonHighlight);
-	itemMoreActions:SetMenuClosedCallback(clearButtonHighlight);
+	local itemMoreActions = GamepadSharedUtility.CreatePromptedBinding(GAMEPAD_FACE_TOP, OpenContextMenu, CONTEXT_ACTION_LABEL_MORE_ACTIONS);
 	itemMoreActions:SetVisibilityType(PromptedBindingMixin.VISIBILITY_TYPE.ONLY_IF_USABLE);
 	itemMoreActions:AddButtonContext("ButtonContext_ContainerFrameItemButton");
-	itemMoreActions:AddCondition(Gamepad_IsMoreActionsContextActionValid);
-	itemMoreActions:AddCondition(Gamepad_IsItemButtonContextValid);
-	if UnitClassBase("player") == "HUNTER" then
-		itemMoreActions:AddMoreActionsEntry(CONTEXT_ACTION_LABEL_FEED_TO_PET, Gamepad_FeedToPet, Gamepad_IsFeedToPetValid);
-	end
-	itemMoreActions:AddMoreActionsEntry(CONTEXT_ACTION_LABEL_BIND_TO_GAMEPAD_ACTION_BAR, Gamepad_BindItemToGamepadActionBar, Gamepad_IsBindableItemActionValid);
-	itemMoreActions:AddMoreActionsEntry(CONTEXT_ACTION_LABEL_DESTROY_ITEM, Gamepad_DestroyFocusedButtonItem, nil);
-	itemMoreActions:AddMoreActionsEntry(SHARE_IN_CHAT, Gamepad_ShareItemInChat, Gamepad_IsShareItemInChatContextActionValid);
-	itemMoreActions:AddMoreActionsEntry(CONTEXT_ACTION_LABEL_SPLIT_ITEM_STACK, Gamepad_SplitFocusedItemStack, Gamepad_IsSplitItemStackButtonContextActionValid);
 
 	-- We need to additionally refresh on this action, since "back" can drop held items and change the hovered button state.
 	local backAction = GamepadSharedUtility.CreatePromptedBinding(GAMEPAD_FACE_RIGHT, GenerateFlatClosure(Gamepad_DoBackAction, self), FRAME_ACTION_CLOSE);
@@ -3622,6 +3625,34 @@ function ContainerFrameCombinedBagsMixin:SetupGamepad()
 	self.gamepadFooter:AddPromptedBinding(enterSearchBox);
 	self.gamepadFooter:AddPromptedBinding(backAction);
 	self.gamepadFooter:Finalize();
+end
+
+local function ItemButtonContextMenuGenerator(owner, rootDescription)
+	local buttons = {
+		{ CONTEXT_ACTION_LABEL_FEED_TO_PET, Gamepad_FeedToPet, Gamepad_IsFeedToPetValid },
+		{ CONTEXT_ACTION_LABEL_BIND_TO_GAMEPAD_ACTION_BAR, Gamepad_BindItemToGamepadActionBar, Gamepad_IsBindableItemActionValid },
+		{ CONTEXT_ACTION_LABEL_DESTROY_ITEM, Gamepad_DestroyFocusedButtonItem, nil },
+		{ CONTEXT_ACTION_LABEL_VIEW_APPEARANCE, Gamepad_DressUpItem, Gamepad_DressUpItemValid },
+		{ SHARE_IN_CHAT, Gamepad_ShareItemInChat, Gamepad_IsShareItemInChatContextActionValid },
+		{ CONTEXT_ACTION_LABEL_SPLIT_ITEM_STACK, Gamepad_SplitFocusedItemStack, Gamepad_IsSplitItemStackButtonContextActionValid },
+	};
+
+	for _, button in ipairs(buttons) do
+		local label, action, condition = unpack(button);
+		if not condition or condition(owner) then
+			rootDescription:CreateButton(label, GenerateClosure(action, owner));
+		end
+	end
+end
+
+function ContainerFrameItemButtonMixin:OnSignal(signal)
+	if signal == "OpenContextMenu" then
+		if Gamepad_IsMoreActionsContextActionValid() then
+			local menu = MenuUtil.CreateContextMenu(self, ItemButtonContextMenuGenerator);
+			self:LockHighlight();
+			menu:SetClosedCallback(GenerateClosure(self.UnlockHighlight, self));
+		end
+	end
 end
 
 function ContainerFrameCombinedBagsMixin:SmartNavPanelInfoAdded(panelInfo)

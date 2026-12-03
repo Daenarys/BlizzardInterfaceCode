@@ -576,6 +576,31 @@ function SmartNavigationMixin:OnUpdate(delta)
 	end
 end
 
+function SmartNavigationMixin:OnSignal(arg)
+	-- Forward all signals to the currently selected button. This makes for a simple way to
+	-- securely signal the current selection, without having to retarget bindings every time the
+	-- selection changes.
+	local currentButton = self:GetCurrentButton();
+	if currentButton then
+		currentButton:Signal(arg);
+	end
+end
+
+function SmartNavigationMixin:OnMouseDown(button)
+	-- Like OnSignal, this just exists to forward the scripts to the current selection
+	local currentButton = self:GetCurrentButton();
+	if currentButton then
+		currentButton:MouseDown(button);
+	end
+end
+
+function SmartNavigationMixin:OnMouseUp(button)
+	local currentButton = self:GetCurrentButton();
+	if currentButton then
+		currentButton:MouseUp(button);
+	end
+end
+
 function SmartNavigationMixin:TrySelectButton(inButton)
 	-- Currently only meant to be used for mouse click focus
 	if not EnsureIsSecure() then

@@ -659,6 +659,7 @@ local DelvesUI =
 				{ Name = "lockedReason", Type = "string", Nilable = true },
 				{ Name = "queueAsLFG", Type = "bool", Nilable = false },
 				{ Name = "difficultyID", Type = "number", Nilable = false },
+				{ Name = "traitSystemDisabled", Type = "bool", Nilable = false },
 			},
 		},
 	},

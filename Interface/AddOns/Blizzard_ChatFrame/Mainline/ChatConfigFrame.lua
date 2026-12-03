@@ -2413,7 +2413,7 @@ function ChatConfigFrameTabManagerMixin:UpdateTabDisplay()
 	local lastTab = nil;
 	local tabCount = FCF_GetNumActiveChatFrames();
 
-	local voiceChatShown = (GetCVarBool("speechToText") and C_VoiceChat.IsTranscribing()) or C_VoiceChat.IsSpeakForMeActive();
+	local voiceChatShown = C_VoiceChat.ShouldShowVoiceTranscriptionFrame();
 
 	--This is needed to properly skip or include the TTS config tab
 	local showTTSConfigTab = GetCVarBool("textToSpeech") or GetCVarBool("remoteTextToSpeech") or voiceChatShown;

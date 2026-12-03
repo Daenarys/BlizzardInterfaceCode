@@ -268,7 +268,15 @@ end
 function InboxMixin:SetupGamepad()
 	local FOOTER_VERTICAL_OFFSET = -40;
 
-	local promptedBindingOpenAllMail = GamepadSharedUtility.CreatePromptedBinding(GAMEPAD_FACE_LEFT, GenerateClosure(self.OpenAllMail.OnClick, self.OpenAllMail), OPEN_ALL_MAIL_BUTTON);
+	local function OpenAllMailClick()
+		self.OpenAllMail:Click();
+	end
+	local function OpenAllMailEnabled()
+		return self.OpenAllMail:IsEnabled();
+	end
+
+	local promptedBindingOpenAllMail = GamepadSharedUtility.CreatePromptedBinding(GAMEPAD_FACE_LEFT, OpenAllMailClick, OPEN_ALL_MAIL_BUTTON);
+	promptedBindingOpenAllMail:AddCondition(OpenAllMailEnabled);
 
 	self.gamepadFooter = GamepadSharedUtility.CreatePromptedBindingFooter(self, "InboxFooter");
 	self.gamepadFooter:SetAnchorOffsets(0, FOOTER_VERTICAL_OFFSET);
@@ -284,6 +292,8 @@ function InboxMixin:InitializeGamepad()
 	self.NextPageButton:Hide();
 	self.PageTurnIndicatorRight:Show();
 	self.PageTurnIndicatorLeft:Show();
+
+	self.OpenAllMail:SetOnUpdateMode(Enum.OnUpdateMode.RunAlways);
 end
 
 function InboxMixin:UninitializeGamepad()
@@ -292,6 +302,8 @@ function InboxMixin:UninitializeGamepad()
 	self.NextPageButton:Show();
 	self.PageTurnIndicatorRight:Hide();
 	self.PageTurnIndicatorLeft:Hide();
+
+	self.OpenAllMail:SetOnUpdateMode(Enum.OnUpdateMode.RunWhenVisible);
 end
 
 function InboxMixin:FocusGamepad()
@@ -1320,9 +1332,11 @@ function SendMailFrame_Update()
 	end
 
 	-- Enable or disable C.O.D. depending on whether or not there's an item to send
-	if ( itemCount > 0 and C_Mail.IsCODEnabled()) then
-		SendMailCODButton:Enable();
-		SendMailCODButtonText:SetTextColor(NORMAL_FONT_COLOR.r, NORMAL_FONT_COLOR.g, NORMAL_FONT_COLOR.b);
+	if ( itemCount > 0 ) then
+		if ( C_Mail.IsCODEnabled() ) then
+			SendMailCODButton:Enable();
+			SendMailCODButtonText:SetTextColor(NORMAL_FONT_COLOR.r, NORMAL_FONT_COLOR.g, NORMAL_FONT_COLOR.b);
+		end
 
 		if SendMailSubjectEditBox:GetText() == "" or SendMailSubjectEditBox:GetText() == SendMailFrame.previousItem then
 			itemTitle = itemTitle or "";
@@ -1521,6 +1535,8 @@ function OpenAllMailMixin:Reset()
 	self.attachmentIndex = ATTACHMENTS_MAX;
 	self.timeUntilNextRetrieval = nil;
 	self.failedItemIDs = nil;
+
+	self:SetScript("OnUpdate", nil);
 end
 
 function OpenAllMailMixin:StartOpening()
@@ -1528,6 +1544,8 @@ function OpenAllMailMixin:StartOpening()
 	self:Disable();
 
 	C_Mail.SetOpeningAll(true);
+
+	self:SetScript("OnUpdate", self.OnUpdate);
 
 	self:SetText(OPEN_ALL_MAIL_BUTTON_OPENING);
 	self:RegisterEvent("MAIL_INBOX_UPDATE");

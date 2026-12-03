@@ -132,13 +132,8 @@ function BNet_GetTruncatedBattleTag(battleTag, isPlayer)
 end
 
 function BNet_GetBattleTagSelf()
-	local _deprecatedPresenceID, battleTag, _opaqueID, _broadcastText, _isAFK, _isBusy, _isRealIDEnabled = BNGetInfo();
+	local _deprecatedPresenceID, battleTag, _opaqueID, _broadcastTextDeprecated, _isAFK, _isBusy, _isRealIDEnabled = BNGetInfo();
 	return battleTag or "";
-end
-
-function BNet_GetBroadcastTextSelf()
-	local _deprecatedPresenceID, _battleTag, _opaqueID, broadcastText, _isAFK, _isBusy, _isRealIDEnabled = BNGetInfo();
-	return broadcastText or "";
 end
 
 function BNet_GetBattleTagComponents(battleTag)

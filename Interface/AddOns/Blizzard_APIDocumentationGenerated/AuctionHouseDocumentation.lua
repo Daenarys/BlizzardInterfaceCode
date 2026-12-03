@@ -1648,6 +1648,8 @@ local AuctionHouse =
 				{ Name = "itemLevel", Type = "number", Nilable = false, Default = 0 },
 				{ Name = "itemSuffix", Type = "number", Nilable = false, Default = 0 },
 				{ Name = "battlePetSpeciesID", Type = "number", Nilable = false, Default = 0 },
+				{ Name = "craftedSecondaryStat1", Type = "number", Nilable = false, Default = 0 },
+				{ Name = "craftedSecondaryStat2", Type = "number", Nilable = false, Default = 0 },
 			},
 		},
 		{

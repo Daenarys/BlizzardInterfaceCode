@@ -671,6 +671,7 @@ function ProfessionsRecipeSchematicFormMixin:Init(recipeInfo, isRecraftOverride)
 	if self.loader then
 		self.loader:Cancel();
 	end
+	self.OutputIcon.hasItem = false;
 	self.loader = CreateProfessionsRecipeLoader(self.recipeSchematic, function()
 		if not (minimized or self.isInspection or isRecraft) then
 			self:UpdateRecipeDescription();
@@ -689,11 +690,13 @@ function ProfessionsRecipeSchematicFormMixin:Init(recipeInfo, isRecraftOverride)
 
 		self.OutputIcon:SetScript("OnUpdate", function()
 			GameTooltip:SetRecipeResultItem(self.recipeSchematic.recipeID, reagentInfos, self.transaction:GetAllocationItemGUID(), self:GetCurrentRecipeLevel(), self:GetOutputOverrideQualityID());
+			InputUtil.CursorUpdate(self.OutputIcon);
 		end);
 	end);
 
 	self.OutputIcon:SetScript("OnLeave", function()
 		GameTooltip_Hide();
+		ResetCursor();
 		self.OutputIcon:SetScript("OnUpdate", nil);
 	end);
 

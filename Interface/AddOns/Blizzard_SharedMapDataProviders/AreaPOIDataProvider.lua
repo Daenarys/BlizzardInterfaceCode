@@ -112,7 +112,15 @@ function AreaPOIPinMixin:OnAcquired(poiInfo) -- override
 
 	self.poiInfo = poiInfo;
 	self:SetupHoverInfo(poiInfo);
-	MapPinHighlight_CheckHighlightPin(self:GetHighlightType(), self, self.Texture, AREAPOI_HIGHLIGHT_PARAMS);
+
+	-- One would think that anything using this mixin would have properly inherited from a template
+	-- that defines a Texture parentKey, but one would be mistaken. See how AreaPOIEventDataProvider pins directly
+	-- inherit from POIButton and then try to masquerade as AreaPOIButtons.
+	-- Adding an early check while feature support is added/template inheritance refactored.
+	-- If this check is added later, then a static image could be displayed for the highlight which looks strange.
+	if self.Texture then
+		MapPinHighlight_CheckHighlightPin(self:GetHighlightType(), self, self.Texture, AREAPOI_HIGHLIGHT_PARAMS);
+	end
 
 	self:AddIconWidgets();
 	self:UpdateCustomMouseHandlers();

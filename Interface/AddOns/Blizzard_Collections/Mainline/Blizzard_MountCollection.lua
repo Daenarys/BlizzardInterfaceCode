@@ -257,7 +257,7 @@ function MountJournalMixin:SetupGamepadFooter()
 	end
 	local mountResetBinding = GamepadSharedUtility.CreatePromptedBinding(GAMEPAD_STICK_RIGHT_PRESS, "MountJournal_Reset_PromptedBinding");
 	mountResetBinding:AddFooterBinding({
-		label = RESET,
+		label = ACTION_LABEL_RESET_VIEW,
 		visibilityType = PromptedBindingMixin.VISIBILITY_TYPE.ONLY_IF_USABLE,
 		buttonContexts = "ButtonContext_MountModelScene",
 	})

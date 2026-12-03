@@ -1528,7 +1528,7 @@ function PanelResizeButtonMixin:Init(target, minWidth, minHeight, maxWidth, maxH
 			newWidth = self.maxWidth;
 			target:SetWidth(newWidth);
 		end
-		
+
 		local newHeight = height;
 		if height < self.minHeight then
 			newHeight = self.minHeight;

@@ -47,7 +47,8 @@ function ShardTransferImminentMixin:OnLoad()
 	end
 
 	-- If a shard transfer is already scheduled to occur, show the display immediately
-	if GetEvictionTimeRemaining() then
+	local evictionTimeRemaining = GetEvictionTimeRemaining();
+	if evictionTimeRemaining and evictionTimeRemaining > 0 then
 		self:Start()
 	end
 
@@ -57,12 +58,14 @@ function ShardTransferImminentMixin:OnLoad()
 end
 
 function ShardTransferImminentMixin:InitMKB()
+	self:RegisterEvent("PLAYER_LEAVING_WORLD");
 	self:RegisterEvent("SHARD_TRANSFER_IMMINENT");
 	self:RegisterEvent("SHARD_TRANSFER_CANCELLED");
 	self:RegisterEvent("SHARD_TRANSFER");
 end
 
 function ShardTransferImminentMixin:UninitMKB()
+	self:UnregisterEvent("PLAYER_LEAVING_WORLD");
 	self:UnregisterEvent("SHARD_TRANSFER_IMMINENT");
 	self:UnregisterEvent("SHARD_TRANSFER_CANCELLED");
 	self:UnregisterEvent("SHARD_TRANSFER");
@@ -71,9 +74,9 @@ end
 function ShardTransferImminentMixin:OnEvent(event, ...)
 	if (event == "SHARD_TRANSFER_IMMINENT") then
 		self:Start(...);
-	elseif (event == "SHARD_TRANSFER_CANCELLED") then
-		self:Hide();
-	elseif (event == "SHARD_TRANSFER") then
+	elseif (event == "PLAYER_LEAVING_WORLD" or event == "SHARD_TRANSFER_CANCELLED" or event == "SHARD_TRANSFER") then
+		self.timer = nil;
+		self.startingTimer = nil;
 		self:Hide();
 	end
 end
@@ -147,12 +150,14 @@ function ShardTransferImminentMinimizeMixin:OnLoad()
 end
 
 function ShardTransferImminentMinimizeMixin:InitMKB()
+	self:RegisterEvent("PLAYER_LEAVING_WORLD");
 	self:RegisterEvent("SHARD_TRANSFER_IMMINENT");
 	self:RegisterEvent("SHARD_TRANSFER_CANCELLED");
 	self:RegisterEvent("SHARD_TRANSFER");
 end
 
 function ShardTransferImminentMinimizeMixin:UninitMKB()
+	self:UnregisterEvent("PLAYER_LEAVING_WORLD");
 	self:UnregisterEvent("SHARD_TRANSFER_IMMINENT");
 	self:UnregisterEvent("SHARD_TRANSFER_CANCELLED");
 	self:UnregisterEvent("SHARD_TRANSFER");
@@ -161,15 +166,16 @@ end
 function ShardTransferImminentMinimizeMixin:OnEvent(event, ...)
 	if (event == "SHARD_TRANSFER_IMMINENT") then
 		self:Start(...);
-	elseif (event == "SHARD_TRANSFER_CANCELLED") then
-		self:Hide();
-	elseif (event == "SHARD_TRANSFER") then
+	elseif (event == "PLAYER_LEAVING_WORLD" or event == "SHARD_TRANSFER_CANCELLED" or event == "SHARD_TRANSFER") then
+		self.timer = nil;
+		self.waitAndAnimOut:Stop();
 		self:Hide();
 	end
 end
 
 function ShardTransferImminentMinimizeMixin:Start()
 	self:SetExternallyManagedOutroAnimation(true);
+	self:GetNormalTexture():SetAtlas("RedButton-Condense");
 	AlertFrame_ShowNewAlert(self);
 	self.timer = GetEvictionTimeRemaining();
 end

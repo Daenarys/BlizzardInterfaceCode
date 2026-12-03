@@ -69,8 +69,9 @@ local UnitHealPredictionCalculatorShared =
 			Type = "Structure",
 			Fields =
 			{
-				{ Name = "amount", Type = "number", Nilable = false, Documentation = { "Amount of applied damage absorb affects with potential reductions from clamping included." } },
+				{ Name = "amount", Type = "number", Nilable = false, Documentation = { "Amount of applied damage absorb effects with potential reductions from clamping included." } },
 				{ Name = "clamped", Type = "bool", Nilable = false, Documentation = { "If true, the value is in excess of the clamp boundary." } },
+				{ Name = "overflow", Type = "number", Nilable = false, Documentation = { "Amount of damage absorb that exceeds the clamp boundary." } },
 			},
 		},
 		{
@@ -78,8 +79,9 @@ local UnitHealPredictionCalculatorShared =
 			Type = "Structure",
 			Fields =
 			{
-				{ Name = "amount", Type = "number", Nilable = false, Documentation = { "Amount of applied heal absorb affects with potential reductions from incoming heals and clamping included." } },
+				{ Name = "amount", Type = "number", Nilable = false, Documentation = { "Amount of applied heal absorb effects with potential reductions from incoming heals and clamping included." } },
 				{ Name = "clamped", Type = "bool", Nilable = false, Documentation = { "If true, the value is in excess of the clamp boundary." } },
+				{ Name = "overflow", Type = "number", Nilable = false, Documentation = { "Amount of heal absorb that exceeds the clamp boundary." } },
 			},
 		},
 		{
@@ -93,6 +95,7 @@ local UnitHealPredictionCalculatorShared =
 				{ Name = "totalIncomingHealsFromHealer", Type = "number", Nilable = false, Default = 0 },
 				{ Name = "totalDamageAbsorbs", Type = "number", Nilable = false, Default = 0 },
 				{ Name = "totalHealAbsorbs", Type = "number", Nilable = false, Default = 0 },
+				{ Name = "totalModifiedMaxHealthPercent", Type = "number", Nilable = false, Default = 0 },
 			},
 		},
 		{
@@ -102,8 +105,9 @@ local UnitHealPredictionCalculatorShared =
 			{
 				{ Name = "amount", Type = "number", Nilable = false, Documentation = { "Amount of incoming heals across all units with potential reductions from heal absorb effects included." } },
 				{ Name = "amountFromHealer", Type = "number", Nilable = false, Documentation = { "Amount of incoming heals from the healer unit. Will never exceed the all-units value." } },
-				{ Name = "amountFromOthers", Type = "number", Nilable = false, Documentation = { "Amount of incoming heals from units other than theh healer. Calculated as the difference between amount and amount-from-healer." } },
+				{ Name = "amountFromOthers", Type = "number", Nilable = false, Documentation = { "Amount of incoming heals from units other than the healer. Calculated as the difference between amount and amount-from-healer." } },
 				{ Name = "clamped", Type = "bool", Nilable = false, Documentation = { "If true, the value is in excess of the clamp boundary." } },
+				{ Name = "overflow", Type = "number", Nilable = false, Documentation = { "Amount of incoming heals that exceed the clamp boundary." } },
 			},
 		},
 	},

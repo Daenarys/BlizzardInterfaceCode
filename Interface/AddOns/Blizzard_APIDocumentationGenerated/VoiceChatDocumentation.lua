@@ -620,6 +620,15 @@ local VoiceChat =
 			},
 		},
 		{
+			Name = "IsTranscriptionAvailableAndEnabled",
+			Type = "Function",
+
+			Returns =
+			{
+				{ Name = "isAvailableAndEnabled", Type = "bool", Nilable = false },
+			},
+		},
+		{
 			Name = "IsVoiceChatConnected",
 			Type = "Function",
 
@@ -858,6 +867,15 @@ local VoiceChat =
 			Returns =
 			{
 				{ Name = "shouldDiscoverChannels", Type = "bool", Nilable = false },
+			},
+		},
+		{
+			Name = "ShouldShowVoiceTranscriptionFrame",
+			Type = "Function",
+
+			Returns =
+			{
+				{ Name = "shouldShow", Type = "bool", Nilable = false },
 			},
 		},
 		{

@@ -341,11 +341,8 @@ function PromptedBindingFooterMixin:RefreshBindingGroup()
 		return;
 	end
 
-	if self.bindings then
-		if self.isShown then
-			GamepadMode.DeactivateBindingGroup(self.bindings);
-		end
-		GamepadMode.UncacheBindingGroup(self.bindings);
+	if self.bindings and self.isShown then
+		GamepadMode.DeactivateBindingGroup(self.bindings);
 	end
 
 	self.bindings = GamepadMode.CreateBindingGroup(self.debugName);

@@ -161,13 +161,16 @@ HousingCatalogSearcherAPIDocumentation.lua
 HousingCatalogUIDocumentation.lua
 HousingCleanupModeUIDocumentation.lua
 HousingCustomizeModeUIDocumentation.lua
+HousingDecorModeSharedDocumentation.lua
 HousingDecorUIDocumentation.lua
 HousingExpertModeUIDocumentation.lua
 HousingFixturePointFrameAPIDocumentation.lua
+HousingGuestbookUIDocumentation.lua
 HousingInspectModeUIDocumentation.lua
 HousingLayoutPinFrameAPIDocumentation.lua
 HousingLayoutUIDocumentation.lua
 HousingNeighborhoodUIDocumentation.lua
+HousingShowcaseUIDocumentation.lua
 HousingUIDocumentation.lua
 ImmersiveInteractionManagerDocumentation.lua
 InGameNavigationDocumentation.lua
@@ -231,6 +234,7 @@ MirrorTimerDocumentation.lua
 UIModelInfoDocumentation.lua
 MountJournalDocumentation.lua
 MovieDocumentation.lua
+MultiSelectUIDocumentation.lua
 MythicPlusInfoDocumentation.lua
 NamePlateDocumentation.lua
 NamePlateManagerDocumentation.lua
@@ -287,7 +291,7 @@ ScenarioInfoDocumentation.lua
 ScrappingMachineUIDocumentation.lua
 ScreenDocumentation.lua
 ScribeUIDocumentation.lua
-ScriptWarningsDocumentation.lua
+ScriptErrorsDocumentation.lua
 ScriptedAnimationsDocumentation.lua
 SeasonInfoDocumentation.lua
 SecondsFormatterAPIDocumentation.lua
@@ -378,6 +382,7 @@ ToyBoxInfoDocumentation.lua
 TradeInfoDocumentation.lua
 TradeSkillUIDocumentation.lua
 TrainerDocumentation.lua
+TrainingRoomDocumentation.lua
 TraitConfigDocumentation.lua
 TransmogOutfitInfoDocumentation.lua
 TransmogDocumentation.lua
@@ -586,6 +591,7 @@ SeasonsConstantsDocumentation.lua
 SecondsFormatterSharedDocumentation.lua
 SecretAspectConstantsDocumentation.lua
 SecretPredicatesDocumentation.lua
+SecretTagConstantsDocumentation.lua
 SecretWrapperConstantsDocumentation.lua
 SharedScriptObjectModelLightDocumentation.lua
 SharedScriptObjectNamePlateFrameDocumentation.lua
@@ -641,6 +647,7 @@ UnitAuraConstantsDocumentation.lua
 UnitAuraSharedDocumentation.lua
 UnitConstantsDocumentation.lua
 UnitHealPredictionCalculatorSharedDocumentation.lua
+UnitPredicatesDocumentation.lua
 UnitSexConstantsDocumentation.lua
 UnitSharedDocumentation.lua
 ValidateNameConstantsDocumentation.lua

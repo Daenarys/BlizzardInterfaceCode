@@ -519,6 +519,7 @@ function ReportInfoMixin:Clear()
 	self.neighborhoodGUID = nil;
 	self.plotIndex = nil;
 	self.blueprintShareCode = nil;
+	self.guestbookMessageID = nil;
 end
 
 function ReportInfoMixin:SetMailIndex(mailIndex)
@@ -579,6 +580,10 @@ end
 
 function ReportInfoMixin:SetBlueprintShareCode(blueprintShareCode)
 	self.blueprintShareCode = blueprintShareCode;
+end
+
+function ReportInfoMixin:SetGuestbookMessageID(guestbookMessageID)
+	self.guestbookMessageID = guestbookMessageID;
 end
 
 function ReportInfoMixin:SetBasicReportInfo(reportType, majorCategory, minorCategoryFlags)

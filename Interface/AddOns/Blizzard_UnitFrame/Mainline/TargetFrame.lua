@@ -1041,6 +1041,10 @@ function BossTargetFrameMixin:BossTarget_OnHide()
 end
 
 function BossTargetFrameMixin:ShouldShow()
+	if not BossFrameUtil.UseLegacyBossFrames() then
+		return false;
+	end
+
 	return BossTargetFrameContainer.isInEditMode or ShouldShowTargetFrame(self);
 end
 
@@ -1074,6 +1078,10 @@ BossTargetFrameContainerMixin = { };
 function BossTargetFrameContainerMixin:OnLoad()
 	EditModeSystemMixin.OnSystemLoad(self);
 	self:RegisterEvent("PLAYER_ENTERING_WORLD");
+end
+
+function BossTargetFrameContainerMixin:IsBossFrameSystemEnabled()
+	return BossFrameUtil.UseLegacyBossFrames();
 end
 
 function BossTargetFrameContainerMixin:OnEvent(event, ...)

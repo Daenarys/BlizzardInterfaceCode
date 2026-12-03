@@ -514,7 +514,6 @@ end
 
 function SocialUIBattleNetControlsContainerMixin:RefreshElementVisibility()
 	local battleNetFeaturesEnabled = BNFeaturesEnabled();
-	local battleNetConnected = BNConnected();
 	self.OnlineStatusDropdown:SetShown(battleNetFeaturesEnabled);
 	self.PersonalBattleTagDisplay:SetShown(battleNetFeaturesEnabled);
 	self.BattleNetBackground:SetShown(battleNetFeaturesEnabled);
@@ -522,9 +521,6 @@ function SocialUIBattleNetControlsContainerMixin:RefreshElementVisibility()
 	local shouldShowBattleNetMenuButton = self.BattleNetMenuButton:HasAnyAvailableMenuOptions();
 	self.BattleNetMenuButton:SetShown(shouldShowBattleNetMenuButton);
 
-	if not battleNetConnected then
-		self.BattleNetMenuButton:SocialUIRequestHideSideWindow(SocialUISideWindowType.BattleNetBroadcastFrame);
-	end
 end
 
 function SocialUIBattleNetControlsContainerMixin:FullRefresh()
@@ -605,102 +601,6 @@ end
 
 function SocialUIBattleNetUnavailableNoticeFrameMixin:Refresh()
 	self:Layout();
-end
-
-SocialUIBattleNetBroadcastFrameMixin = {};
-
-function SocialUIBattleNetBroadcastFrameMixin:OnLoad()
-	self:InitializeBroadcastFrameElements();
-end
-
-function SocialUIBattleNetBroadcastFrameMixin:InitializeBroadcastFrameElements()
-	self.EditBox:SetScript("OnEnterPressed", function()
-		self:SetBroadcast();
-	end);
-
-	self.UpdateButton:SetScript("OnClick", function()
-		self:SetBroadcast();
-	end);
-
-	self.CancelButton:SetScript("OnClick", function()
-		self:SocialUIRequestHideSideWindow(SocialUISideWindowType.BattleNetBroadcastFrame);
-	end);
-end
-
-local SocialUIBattleNetBroadcastFrameEvents =
-{
-	"BN_CUSTOM_MESSAGE_CHANGED",
-	"BN_CUSTOM_MESSAGE_LOADED",
-};
-
-function SocialUIBattleNetBroadcastFrameMixin:OnShow()
-	FrameUtil.RegisterFrameForEvents(self, SocialUIBattleNetBroadcastFrameEvents);
-	EventRegistry:RegisterCallback("TextSizeManager.OnTextScaleUpdated", self.Layout, self);
-
-	self:FullRefresh();
-
-	PlaySound(SOUNDKIT.IG_CHAT_EMOTE_BUTTON);
-end
-
-function SocialUIBattleNetBroadcastFrameMixin:OnHide()
-	FrameUtil.UnregisterFrameForEvents(self, SocialUIBattleNetBroadcastFrameEvents);
-	EventRegistry:UnregisterCallback("TextSizeManager.OnTextScaleUpdated", self);
-
-	self.EditBox:ClearFocus();
-
-	PlaySound(SOUNDKIT.IG_CHAT_EMOTE_BUTTON);
-end
-
-function SocialUIBattleNetBroadcastFrameMixin:OnEvent(event, ...)
-	if event == "BN_CUSTOM_MESSAGE_CHANGED" then
-		local bnetIDAccount = ...;
-		local messageChangedSelf = not bnetIDAccount;
-		if messageChangedSelf then
-			self:RefreshBroadcastText();
-		end
-	elseif event == "BN_CUSTOM_MESSAGE_LOADED" then
-		self:RefreshBroadcastText();
-	end
-end
-
-function SocialUIBattleNetBroadcastFrameMixin:OnMouseDown()
-	self.EditBox:SetFocus();
-end
-
-function SocialUIBattleNetBroadcastFrameMixin:FullRefresh()
-	self:RefreshBroadcastText();
-	self.EditBox:SetFocus();
-	self:Layout();
-end
-
-function SocialUIBattleNetBroadcastFrameMixin:RefreshBroadcastText()
-	local currentBroadcastText = BNet_GetBroadcastTextSelf();
-	self.EditBox:SetText(currentBroadcastText);
-end
-
-function SocialUIBattleNetBroadcastFrameMixin:SetBroadcast()
-	local pendingBroadcastText = self.EditBox:GetText();
-	local currentBroadcastText = BNet_GetBroadcastTextSelf();
-	if pendingBroadcastText ~= currentBroadcastText then
-		C_BattleNet.SetCustomMessage(pendingBroadcastText);
-	end
-
-	self:SocialUIRequestHideSideWindow(SocialUISideWindowType.BattleNetBroadcastFrame);
-end
-
-SocialUIBattleNetBroadcastEditBoxMixin = {};
-
-function SocialUIBattleNetBroadcastEditBoxMixin:OnTextChanged()
-	self:RefreshPromptTextVisibility();
-end
-
-function SocialUIBattleNetBroadcastEditBoxMixin:RefreshPromptTextVisibility()
-	local shouldShowPromptText = self:GetText() == "";
-	self.PromptText:SetShown(shouldShowPromptText);
-end
-
-function SocialUIBattleNetBroadcastEditBoxMixin:OnEscapePressed()
-	self:ClearFocus();
 end
 
 SocialUIIgnoreListMixin = CreateFromMixins(SocialUIScrollableElementExtentPreviewerMixin);

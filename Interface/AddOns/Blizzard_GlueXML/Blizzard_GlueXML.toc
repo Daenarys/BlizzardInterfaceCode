@@ -13,6 +13,7 @@
 ## Dep: Blizzard_GamepadSharedUtility
 ## LoadFirst: 1
 ## AllowLoad: Glue
+## BindingsFile: Bindings.xml
 
 [Family]\Localization.lua
 [Game]\Localization.lua [AllowLoadGameType vanilla, tbc, wrath]

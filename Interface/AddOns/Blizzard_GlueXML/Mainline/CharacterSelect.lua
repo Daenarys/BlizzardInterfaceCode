@@ -3287,7 +3287,6 @@ function CharacterSelectFrameMixin:UninitializeGamepad()
 	CharSelectUndeleteCharacterButton:Show();
 	CharacterSelectUI.VisibilityToggleButton:Show();
 	CharacterSelectUI.VisibilityFramesContainer.ListToggle:Show();
-	CharacterSelectUI.VisibilityFramesContainer.ConfigurationWarnings:Show();
 	CharacterSelectCharacterFrame.DeleteCharacterButton:Show();
 
 	CharacterSelectUI.VisibilityFramesContainer.CharacterList.SearchBox.FocusIcon:Hide();

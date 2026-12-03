@@ -460,26 +460,6 @@ function FriendsListUtil.GetRegionName(accountInfo)
 	return REGION_NAMES[accountInfo.gameAccountInfo.regionID] or UNKNOWN;
 end
 
-function FriendsListUtil.BuildTooltipBroadcastText(accountInfo)
-	if not accountInfo then
-		return nil;
-	end
-
-	local hasNoBroadcast = accountInfo.customMessage == "";
-	if hasNoBroadcast then
-		return nil;
-	end
-
-	local hasValidTimestamp = accountInfo.customMessageTime and accountInfo.customMessageTime > 0;
-	local broadcastSentWithinAYear = hasValidTimestamp and not HasTimePassed(accountInfo.customMessageTime, SECONDS_PER_YEAR);
-	if broadcastSentWithinAYear then
-		local broadcastTimeText = FriendsListUtil.GetRelativeTimeText(accountInfo.customMessageTime);
-		return SOCIAL_UI_FRIENDS_LIST_BATTLE_NET_FRIEND_BROADCAST_AND_DATE_FORMAT:format(accountInfo.customMessage, broadcastTimeText);
-	end
-
-	return SOCIAL_UI_FRIENDS_LIST_BATTLE_NET_FRIEND_BROADCAST_FORMAT:format(accountInfo.customMessage);
-end
-
 local INVITE_TYPE_TOOLTIP_TEXT =
 {
 	["INVITE"] = TRAVEL_PASS_INVITE,
